@@ -563,8 +563,7 @@ video {
 }
 
 [type='text'],[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select {
-  -webkit-appearance: none;
-          appearance: none;
+  appearance: none;
   background-color: #fff;
   border-color: #6b7280;
   border-width: 1px;
@@ -625,8 +624,7 @@ select {
 }
 
 [type='checkbox'],[type='radio'] {
-  -webkit-appearance: none;
-          appearance: none;
+  appearance: none;
   padding: 0;
   -webkit-print-color-adjust: exact;
           color-adjust: exact;
@@ -12489,9 +12487,12 @@ img {
   list-style-type: decimal;
 }
 
+.list-alpha {
+  list-style-type: lower-alpha;
+}
+
 .appearance-none {
-  -webkit-appearance: none;
-          appearance: none;
+  appearance: none;
 }
 
 .auto-cols-auto {
@@ -64128,9 +64129,12 @@ img {
     list-style-type: decimal;
   }
 
+  .sm\:list-alpha {
+    list-style-type: lower-alpha;
+  }
+
   .sm\:appearance-none {
-    -webkit-appearance: none;
-            appearance: none;
+    appearance: none;
   }
 
   .sm\:auto-cols-auto {
@@ -115666,9 +115670,12 @@ img {
     list-style-type: decimal;
   }
 
+  .md\:list-alpha {
+    list-style-type: lower-alpha;
+  }
+
   .md\:appearance-none {
-    -webkit-appearance: none;
-            appearance: none;
+    appearance: none;
   }
 
   .md\:auto-cols-auto {
@@ -167204,9 +167211,12 @@ img {
     list-style-type: decimal;
   }
 
+  .lg\:list-alpha {
+    list-style-type: lower-alpha;
+  }
+
   .lg\:appearance-none {
-    -webkit-appearance: none;
-            appearance: none;
+    appearance: none;
   }
 
   .lg\:auto-cols-auto {
@@ -218742,9 +218752,12 @@ img {
     list-style-type: decimal;
   }
 
+  .xl\:list-alpha {
+    list-style-type: lower-alpha;
+  }
+
   .xl\:appearance-none {
-    -webkit-appearance: none;
-            appearance: none;
+    appearance: none;
   }
 
   .xl\:auto-cols-auto {
@@ -270280,9 +270293,12 @@ img {
     list-style-type: decimal;
   }
 
+  .\32xl\:list-alpha {
+    list-style-type: lower-alpha;
+  }
+
   .\32xl\:appearance-none {
-    -webkit-appearance: none;
-            appearance: none;
+    appearance: none;
   }
 
   .\32xl\:auto-cols-auto {
