@@ -8864,6 +8864,10 @@ img {
   min-height: 100vh;
 }
 
+.min-h-xl {
+  min-height: 36rem;
+}
+
 .w-0 {
   width: 0px;
 }
@@ -60537,6 +60541,10 @@ img {
     min-height: 100vh;
   }
 
+  .sm\:min-h-xl {
+    min-height: 36rem;
+  }
+
   .sm\:w-0 {
     width: 0px;
   }
@@ -112076,6 +112084,10 @@ img {
 
   .md\:min-h-screen {
     min-height: 100vh;
+  }
+
+  .md\:min-h-xl {
+    min-height: 36rem;
   }
 
   .md\:w-0 {
@@ -163619,6 +163631,10 @@ img {
     min-height: 100vh;
   }
 
+  .lg\:min-h-xl {
+    min-height: 36rem;
+  }
+
   .lg\:w-0 {
     width: 0px;
   }
@@ -215160,6 +215176,10 @@ img {
     min-height: 100vh;
   }
 
+  .xl\:min-h-xl {
+    min-height: 36rem;
+  }
+
   .xl\:w-0 {
     width: 0px;
   }
@@ -266699,6 +266719,10 @@ img {
 
   .\32xl\:min-h-screen {
     min-height: 100vh;
+  }
+
+  .\32xl\:min-h-xl {
+    min-height: 36rem;
   }
 
   .\32xl\:w-0 {
