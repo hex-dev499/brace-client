@@ -4,12 +4,12 @@ import { useSelector, useDispatch } from 'react-redux';
 import dataApi from '../apis/blockstack';
 import {
   addListNames, updateListNames, moveListName, updateSelectingListName,
-  updateDeletingListName, updateListNameEditors, updatePopup,
+  updateDeleteAction, updateListNameEditors, updatePopup,
 } from '../actions';
 import {
-  VALID_LIST_NAME, IN_USE_LIST_NAME, NO_LIST_NAME, TOO_LONG_LIST_NAME,
-  DUPLICATE_LIST_NAME, SETTINGS_LISTS_MENU_POPUP, CONFIRM_DELETE_POPUP,
-  SWAP_LEFT, SWAP_RIGHT, MODE_VIEW, MODE_EDIT, SM_WIDTH,
+  VALID_LIST_NAME, IN_USE_LIST_NAME, LIST_NAME_MSGS, SETTINGS_LISTS_MENU_POPUP,
+  CONFIRM_DELETE_POPUP, SWAP_LEFT, SWAP_RIGHT, MODE_VIEW, MODE_EDIT, SM_WIDTH,
+  DELETE_ACTION_LIST_NAME,
 } from '../types/const';
 import { getListNameMap, makeGetListNameEditor } from '../selectors';
 import { validateListNameDisplayName, getAllListNames } from '../utils';
@@ -44,14 +44,6 @@ const SettingsPopupLists = (props) => {
       </div>
     </div>
   );
-};
-
-const LIST_NAME_MSGS = {
-  [VALID_LIST_NAME]: '',
-  [NO_LIST_NAME]: 'List is blank',
-  [TOO_LONG_LIST_NAME]: 'List is too long',
-  [DUPLICATE_LIST_NAME]: 'List already exists',
-  [IN_USE_LIST_NAME]: 'List is in use',
 };
 
 const _ListNameEditor = (props) => {
@@ -250,7 +242,8 @@ const _ListNameEditor = (props) => {
           return;
         }
 
-        dispatch(updateDeletingListName(listNameObj.listName));
+        dispatch(updateSelectingListName(listNameObj.listName));
+        dispatch(updateDeleteAction(DELETE_ACTION_LIST_NAME))
         dispatch(updatePopup(CONFIRM_DELETE_POPUP, true));
         dispatch(updateListNameEditors({
           [key]: { msg: '', isCheckingCanDelete: false },
@@ -314,8 +307,8 @@ const _ListNameEditor = (props) => {
           </svg>
         </button>}
         <div className={tailwind('relative flex-shrink flex-grow')}>
-          <input ref={input} onFocus={onInputFocus} onBlur={onInputBlur} onChange={onInputChange} onKeyDown={onInputKeyPress} className={tailwind('w-full border-0 bg-white px-0 py-2 text-base text-gray-600 placeholder:text-gray-500 focus:outline-none focus:ring-0 blk:bg-gray-900 blk:text-gray-300 blk:placeholder:text-gray-400')} type="text" placeholder="Create new list" value={state.value} disabled={isBusy} />
-          <p style={{ bottom: '-0.5rem' }} className={tailwind('absolute left-0 right-0 truncate text-sm font-medium leading-5 text-red-600 blk:text-red-500')}>{state.msg}</p>
+          <input ref={input} onFocus={onInputFocus} onBlur={onInputBlur} onChange={onInputChange} onKeyDown={onInputKeyPress} className={tailwind('w-full border-0 bg-white px-0 py-2 text-base text-gray-600 placeholder:text-gray-500 focus:outline-none focus:ring-0 blk:bg-gray-900 blk:text-gray-300 blk:placeholder:text-gray-400')} type="text" placeholder="Create a new list" value={state.value} disabled={isBusy} />
+          <p style={{ bottom: '-0.5rem' }} className={tailwind('absolute left-0 right-0 z-10 truncate text-sm font-medium leading-5 text-red-600 blk:text-red-500')}>{state.msg}</p>
         </div>
         {state.mode === MODE_EDIT && <button onTouchStart={onOkBtnPress} onMouseDown={onOkBtnPress} onClick={onOkBtnClick} className={tailwind('group flex h-10 w-10 flex-shrink-0 flex-grow-0 items-center justify-center focus:outline-none')}>
           <svg className={tailwind('w-4 rounded-sm text-gray-500 group-hover:text-gray-600 group-focus:ring group-focus:ring-offset-4 blk:text-gray-400 blk:group-hover:text-gray-200 blk:group-focus:ring-offset-gray-900')} viewBox="0 0 14 10" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
