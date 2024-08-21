@@ -56,17 +56,16 @@ import {
 import {
   isEqual, isArrayEqual, isString, isObject, isNumber, randomString, getMainId,
   getLinkMainIds, getUrlFirstChar, validateUrl, randomDecor, getListNameObj,
-  getAllListNames, doEnableExtraFeatures,
-  createDataFName, getLinkFPaths, getSsltFPaths, getStaticFPaths, createSettingsFPath,
-  extractSsltFPath, extractPinFPath, getPinFPaths, getPins, separatePinnedValues,
-  sortLinks, sortWithPins, getRawPins, getFormattedTime, get24HFormattedTime,
-  extractStaticFPath, getEditingListNameEditors, validatePassword, doContainListName,
-  sleep, extractLinkId, getLink, getListNameAndLink, getNLinkObjs,
-  getNLinkMetas, newObject, addFetchedToVars, isFetchedLinkId, doesIncludeFetching,
-  doesIncludeFetchingMore, isFetchingInterrupted, getTagFPaths, getInUseTagNames,
-  getEditingTagNameEditors, getTags, getRawTags, getTagNameObj,
-  getTagNameObjFromDisplayName, validateTagNameDisplayName, extractTagFPath,
-  getNLinkMetasByQt, listLinkMetas,
+  getAllListNames, doEnableExtraFeatures, createDataFName, getLinkFPaths,
+  getSsltFPaths, getStaticFPaths, createSettingsFPath, extractSsltFPath,
+  extractPinFPath, getPinFPaths, getPins, separatePinnedValues, sortLinks,
+  sortWithPins, getRawPins, getFormattedTime, get24HFormattedTime, extractStaticFPath,
+  getEditingListNameEditors, validatePassword, doContainListName, sleep, extractLinkId,
+  getLink, getListNameAndLink, getNLinkObjs, getNLinkMetas, newObject,
+  addFetchedToVars, isFetchedLinkId, doesIncludeFetching, doesIncludeFetchingMore,
+  isFetchingInterrupted, getTagFPaths, getInUseTagNames, getEditingTagNameEditors,
+  getTags, getRawTags, getTagNameObj, getTagNameObjFromDisplayName,
+  validateTagNameDisplayName, extractTagFPath, getNLinkMetasByQt, listLinkMetas,
 } from '../utils';
 import { initialSettingsState, initialTagEditorState } from '../types/initialStates';
 import vars from '../vars';
